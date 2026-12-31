@@ -1,0 +1,38 @@
+# Forest and Fire
+
+> A free, open source 3D globe of the world's forest fires from 2002 to 2025, and of places where forest could return.
+> Every number on the page gives its meaning, how it was worked out, its source and how sure it is.
+
+Live page: https://ramialbatal.github.io/forest-and-fire/
+Source code (MIT licence): https://github.com/ramialbatal/forest-and-fire
+Made by Rami Albatal (https://ramialbatal.github.io/), part of "AI for things that matter".
+
+## What it shows
+
+- Fires: 90,626 forest fires of 1,000 hectares or more since 2002, together 59% of the forest area burned. Visitors can
+  play the years, tap a fire for its story, or open a famous season such as Canada 2023 with its own numbers.
+- Replant ideas: 3,120 squares of tropical grazing land where forest could return with a low chance of burning, each
+  with its reasons, its CO2 and its doubts. These are a first filter, never a decision to plant.
+- A one-minute story that opens the page and asks: are we on the right track?
+
+## How sure the numbers are
+
+- Places, sizes and dates of fires are fairly reliable (satellite records).
+- CO2 is a rough estimate from one average per kind of forest: a single fire could easily be half or double.
+- Method, checks and limits: https://github.com/ramialbatal/forest-and-fire/blob/main/docs/method.md
+
+## Data sources
+
+- Fires: GlobFire, European Commission Joint Research Centre, from NASA MODIS satellites (CC BY 4.0).
+  https://doi.org/10.1038/s41597-019-0312-2
+- Forest regions: RESOLVE Ecoregions 2017 (CC BY 4.0).
+- Grazing land: HYDE, Klein Goldewijk et al. (CC BY 4.0). Cropland: Potapov et al. 2022.
+- CO2 released and absorbed: published field and satellite studies, listed by forest type in the method.
+- How fast forest returns: Requena Suarez et al. 2019.
+- Satellite picture: NASA Blue Marble (public domain). Borders and towns: Natural Earth and GeoNames.
+- Every file and column: https://github.com/ramialbatal/forest-and-fire/blob/main/data/README.md
+
+## Related
+
+- Live clocks on warming, emissions, renewables, jobs and peace, by the same author:
+  https://ramialbatal.github.io/llms.txt
