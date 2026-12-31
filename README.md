@@ -4,7 +4,13 @@
 
 <h1 align="center">Forest and Fire</h1>
 
-<p align="center"><b><a href="https://ramialbatal.github.io/forest-and-fire/">Open the live globe</a></b></p>
+<p align="center">
+  <a href="https://ramialbatal.github.io/forest-and-fire/"><img alt="Live globe: open it" src="https://img.shields.io/badge/live_globe-open_it-ff7a3c?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-2563eb?style=flat-square"></a>
+  <a href="https://github.com/ramialbatal/forest-and-fire/actions/workflows/checks.yml"><img alt="Result of the automatic checks" src="https://img.shields.io/github/actions/workflow/status/ramialbatal/forest-and-fire/checks.yml?branch=main&style=flat-square&label=checks"></a>
+  <a href="#data-sources"><img alt="Data: open sources" src="https://img.shields.io/badge/data-open_sources-0e9384?style=flat-square"></a>
+  <a href="https://threejs.org"><img alt="Built with three.js" src="https://img.shields.io/badge/built_with-three.js-7c3aed?style=flat-square&logo=threedotjs&logoColor=white"></a>
+</p>
 
 24 years of forest fires on one globe, and the places where forest could return. It opens with a one-minute story that
 asks a simple question: are we on the right track?
@@ -15,6 +21,21 @@ asks a simple question: are we on the right track?
   with its reasons, its CO₂ and its doubts.
 
 Every number on the page explains what it means, how it was worked out, where it comes from, and how sure we are.
+
+## Data sources
+
+| What | Source |
+|---|---|
+| Fires, 2002 to 2025 | [GlobFire](https://doi.org/10.1038/s41597-019-0312-2), European Commission JRC, from NASA MODIS satellites, packaged by [Fireline Atlas](https://github.com/aleetreny/fireline-atlas) |
+| Forest regions | [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com/), and NASA Blue Marble to see where the land is green |
+| Grazing land and cropland | HYDE (Klein Goldewijk et al.) and [Potapov et al. 2022](https://glad.umd.edu/dataset/croplands), prepared by [ERW Atlas](https://github.com/hausfath/erw-map) |
+| CO₂ released and absorbed | Published field and satellite studies, [listed by forest type](docs/method.md) |
+| How fast forest returns | Requena Suarez et al. 2019 |
+| Satellite picture | [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/), August 2004, tiled by [Hydrotempo](https://github.com/LimpidMaja/hydrotempo-tiles) |
+| Borders, towns and villages | [Natural Earth](https://www.naturalearthdata.com) and [GeoNames](https://www.geonames.org) |
+
+Licences and every column are in [data/README.md](data/README.md). The sources behind the story's numbers are on the page,
+under the question mark.
 
 ## Run it
 
