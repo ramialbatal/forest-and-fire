@@ -1,0 +1,5 @@
+node_modules/
+shots/
+pipeline/inputs/
+__pycache__/
+.ruff_cache/

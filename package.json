@@ -1,0 +1,35 @@
+{
+  "name": "forest-and-fire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D globe of the world's forest fires since 2002, and of places where forest could return.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rami Albatal",
+  "homepage": "https://ramialbatal.github.io/forest-and-fire/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ramialbatal/forest-and-fire.git"
+  },
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "test": "node --test",
+    "typecheck": "tsc -p jsconfig.json",
+    "style": "node scripts/check-style.js",
+    "check": "npm run style && npm run typecheck && npm test",
+    "smoke": "node scripts/smoke.js",
+    "vendor": "node scripts/vendor.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/outfit": "6.0.1",
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "three": "0.188.0",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

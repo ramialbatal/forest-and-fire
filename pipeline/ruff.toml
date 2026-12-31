@@ -1,0 +1,9 @@
+line-length = 120
+extend-exclude = ["inputs"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+ignore = ["SIM905"] # short word lists read better as text
+
+[lint.isort]
+known-first-party = ["common", "forest", "frequent", "inputs", "places", "risk", "website_basemap", "website_fires", "website_replant"]

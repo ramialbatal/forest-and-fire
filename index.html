@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forest and Fire</title>
+<!-- Only our own files may load or run, and scripts cannot inject HTML. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="A 3D globe of the world's forest fires from 2002 to 2025, and of places where forest could return. Free and open source.">
+<meta name="theme-color" content="#070b18">
+<link rel="canonical" href="https://ramialbatal.github.io/forest-and-fire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forest and Fire">
+<meta property="og:description" content="24 years of forest fires on one globe. Are we on the right track?">
+<meta property="og:url" content="https://ramialbatal.github.io/forest-and-fire/">
+<meta property="og:image" content="https://ramialbatal.github.io/forest-and-fire/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="vendor/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="preload" href="data/series.json" as="fetch" crossorigin>
+<link rel="preload" href="data/fires.csv" as="fetch" crossorigin>
+<link rel="preload" href="data/places.json" as="fetch" crossorigin>
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-map="fires">
+
+<canvas id="globe" aria-label="Globe of forest fires. Drag to turn it, pinch or scroll to zoom, tap a light for its story."></canvas>
+<canvas id="names" aria-hidden="true"></canvas>
+
+<header>
+  <div>
+    <p>Forest and Fire</p>
+    <h1 id="title">Where are forests burning?</h1>
+    <div class="switch" role="group" aria-label="Choose a map">
+      <button data-map="fires" aria-pressed="true">Fires</button>
+      <button data-map="replant" aria-pressed="false">Replant ideas</button>
+    </div>
+  </div>
+  <button class="round" data-open="questions" aria-label="Questions and answers">?</button>
+</header>
+
+<div id="zoom">
+  <button class="round" id="zoom-in" aria-label="Zoom in">+</button>
+  <button class="round" id="zoom-out" aria-label="Zoom out">−</button>
+</div>
+
+<p id="status" role="status">Loading fires…</p>
+<noscript><p id="no-script">This page needs JavaScript to draw the globe.</p></noscript>
+
+<main id="panel">
+  <p id="hint" hidden></p>
+
+  <section id="card" aria-live="polite" hidden>
+    <button id="card-close" aria-label="Close">×</button>
+    <h2 id="card-title"></h2>
+    <p id="card-place"></p>
+    <p id="card-note"></p>
+    <p id="card-size"></p>
+    <p id="card-sentence"></p>
+    <div class="buttons">
+      <button id="card-more" class="main" aria-expanded="false">Tell me more</button>
+      <button id="card-next" hidden></button>
+    </div>
+    <div id="card-full" hidden></div>
+  </section>
+
+  <section class="for-fires">
+    <div id="region" class="buttons" hidden>
+      <button id="region-close">← Whole world</button>
+      <button id="region-story" class="light"></button>
+    </div>
+    <p class="headline"><b id="area"></b><button class="info" data-sheet="tip-area" aria-label="About this number"></button></p>
+    <p class="detail" id="when"></p>
+    <p class="detail"><span id="co2"></span><button class="info" data-sheet="tip-co2" aria-label="About the CO₂ number"></button></p>
+    <div id="timeline">
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button>
+      <div id="track">
+        <canvas id="bars" aria-hidden="true"></canvas>
+        <input id="day" type="range" min="0" step="1" aria-label="Date">
+      </div>
+    </div>
+    <button class="wide" data-open="more-fires">Dig deeper</button>
+  </section>
+
+  <section class="for-replant">
+    <p class="headline"><b id="replant-area"></b><button class="info" data-sheet="tip-land" aria-label="About this number"></button></p>
+    <p class="detail">could become forest again and absorb</p>
+    <p class="detail"><strong id="replant-co2"></strong> in 30 years<button class="info" data-sheet="tip-absorb" aria-label="About the CO₂ number"></button></p>
+    <p class="detail"><strong>Ideas from data, not real planting.</strong></p>
+    <p id="grades"><span class="strong">Strong idea</span><span class="good">Good</span><span class="fair">Fair</span><button class="info" data-sheet="tip-grade" aria-label="About the colours"></button></p>
+    <button id="fire-reset" hidden>Showing 30% more fire. Reset</button>
+    <button class="wide" data-open="more-replant">Dig deeper</button>
+  </section>
+</main>
+
+
+<!-- ==================== The story: the frame, then one template per step ==================== -->
+
+<section id="story" role="dialog" aria-label="The story in seven steps" hidden>
+  <div id="story-top">
+    <div id="story-progress" aria-hidden="true"></div>
+    <div id="story-bar"><span>Forest and Fire</span><button id="story-skip">Skip to the maps</button></div>
+    <p id="story-year" hidden></p>
+  </div>
+  <div id="story-box">
+    <div id="story-text" aria-live="polite"></div>
+    <div id="story-buttons">
+      <button id="story-back" aria-label="Back">←</button>
+      <button id="story-next"></button>
+      <button id="story-other" hidden>Replant ideas</button>
+    </div>
+  </div>
+</section>
+
+<template id="story-hello">
+  <h2>Forests are quietly cleaning up after us.</h2>
+  <p>All day, every day, trees pull CO₂ out of the air and turn it into wood.</p>
+  <small>About a minute. Swipe or tap to move on.</small>
+</template>
+
+<template id="story-balance">
+  <h2>They take in a lot. We put out more.</h2>
+  <p class="meter grey" data-share="100">People emit each year <b>43 billion tonnes of CO₂</b></p>
+  <p class="meter green" data-share="33.5">Forests absorb each year <b>14 billion</b></p>
+  <small>The ocean absorbs a large share too. About half of what we emit stays in the air.</small>
+</template>
+
+<template id="story-fire">
+  <h2>But they are burning.</h2>
+  <p>Every light is a forest fire, 24 years in 10 seconds. Together they released about <b>35 billion tonnes</b> of CO₂. That is about 10 months of everything people emit.</p>
+</template>
+
+<template id="story-clearing">
+  <h2>And we cut them down.</h2>
+  <p>These pale stripes are farms and roads cut into the rainforest in Rondônia, Brazil. Around the world, clearing and logging release about <b>four times as much CO₂ as fire</b>.</p>
+  <small>Some logged forest grows back. Forest turned into farmland mostly does not. Satellite picture from 2004.</small>
+</template>
+
+<template id="story-question">
+  <h2>So can we just plant more trees?</h2>
+  <p>The green lights are grazing land where forest could return. If all of it did, how much of our yearly CO₂ would it absorb?</p>
+  <p class="answer" data-guess></p>
+  <input type="range" min="0" max="100" aria-label="Your guess, percent">
+</template>
+
+<template id="story-answer">
+  <p class="answer">About 1.5%</p>
+  <p><span data-verdict></span> Replanting <b>85 million hectares</b>, an area larger than Turkey, would absorb about 0.6 billion tonnes a year.</p>
+  <small>Averaged over 30 years, after losses to fire. These are suggestions from data, not real projects.</small>
+</template>
+
+<template id="story-protect">
+  <h2>Planting helps. Keeping helps far more.</h2>
+  <p class="meter blue" data-share="100">End clearing for farms <b>3.6 billion a year</b></p>
+  <p class="meter green" data-share="17.5">Replant every green light <b>0.6 billion</b></p>
+  <small>Tonnes of CO₂</small>
+  <p>Standing forests also hold water, wildlife and people's homes. <b>Protect first, then replant.</b></p>
+</template>
+
+<template id="story-scorecard">
+  <h2>Are we on the right track? Not yet.</h2>
+  <ul class="scorecard">
+    <li><span class="bad">Off track</span><div><b>Clearing</b>Rainforest loss fell 36% in 2025, but it is still about 70% above the path to the 2030 goal.</div></li>
+    <li><span class="bad">Worrying</span><div><b>Fire</b>2023 released more CO₂ than any other year on our map. 2024 came second.</div></li>
+    <li><span class="mixed">Mixed</span><div><b>Absorption</b>Steady for 30 years, but the oldest forests are weakening.</div></li>
+    <li><span class="fine">Growing</span><div><b>Regrowth</b>Young tropical forests absorb 29% more than in the 1990s.</div></li>
+  </ul>
+</template>
+
+
+<!-- ==================== Windows ==================== -->
+
+<dialog id="more-fires">
+  <h2>Dig deeper: fires</h2>
+  <p>Pick a famous fire season. The map, the bars and the numbers switch to that region only.</p>
+  <div id="seasons" class="buttons"></div>
+  <details>
+    <summary>What do the colours mean?</summary>
+    <ul class="colours">
+      <li class="burning"><b>Cream:</b> burning on the date you picked</li>
+      <li class="ended"><b>Orange:</b> ended in the last few months</li>
+      <li class="recent"><b>Red and pink:</b> burned in the past year or so</li>
+      <li class="older"><b>Dark purple:</b> older fires</li>
+      <li class="frequent"><b>Blue:</b> land that burns almost every year. Probably grassland or open woodland, so it is not counted</li>
+    </ul>
+  </details>
+  <div class="buttons"><button class="main" data-close>Back to the map</button><button data-open="questions">All questions</button></div>
+</dialog>
+
+<dialog id="more-replant">
+  <h2>Dig deeper: replant ideas</h2>
+  <p>What if fires get worse? Choose, then look at the map again.</p>
+  <div class="switch even" role="group" aria-label="Fire scenario">
+    <button id="fire-today" aria-pressed="true">Fire as today</button>
+    <button id="fire-more" aria-pressed="false">30% more fire</button>
+  </div>
+  <details>
+    <summary>What do the colours mean?</summary>
+    <p>How likely a spot there is to burn at least once in 30 years.</p>
+    <ul class="colours">
+      <li class="strong"><b>Strong:</b> under 5%</li>
+      <li class="good"><b>Good:</b> 5 to 10%</li>
+      <li class="fair"><b>Fair:</b> 10 to 20%</li>
+    </ul>
+    <p>Places above 20% are not shown.</p>
+  </details>
+  <div class="buttons"><button class="main" data-close>Back to the map</button><button data-open="questions">All questions</button></div>
+</dialog>
+
+<dialog id="sheet"><div id="sheet-content"></div><button class="main" data-close>Got it</button></dialog>
+
+<dialog id="questions">
+  <h2>Questions and answers</h2>
+  <p>Tap a question to open it.</p>
+
+  <details name="question">
+    <summary>What am I looking at?</summary>
+    <p>Each light is a fire that NASA satellites mapped in a forest region. It glows while it burns, then fades as it ages. Bigger fires get bigger lights.</p>
+    <p>Switch to <strong>Replant ideas</strong> and each light is a place where forest could return.</p>
+  </details>
+
+  <details name="question">
+    <summary>Which fires are included?</summary>
+    <ul>
+      <li>The globe shows 90,626 forest fires of 1,000 hectares or more. Together they make up 59% of the forest area burned.</li>
+      <li><strong>Land that burns almost every year is not counted.</strong> Another 14,555 fires are shown in blue. There, at least a fifth of the land burns in an average year, which dense forest could not survive. Most are in Cambodia, Myanmar and DR Congo. They would add about 5 million hectares a year. Some are open woodland that others do count as forest.</li>
+      <li>Each bar is one year. Its height is the land burned that year, and it fills up month by month as you play. Tap a bar to see the full year. The dashed line is the average year. An average year burns 25.6 million hectares. The bars and the big number count all 1.4 million forest fires, small ones included.</li>
+      <li>African savanna is left out on purpose, although it burns far more.</li>
+      <li>Fires that touch are often mapped as one, so the very largest may be many fires that merged.</li>
+      <li>The satellites miss many small fires. From far away the lights are drawn larger than life. Zoom in and big fires approach their true area, drawn as circles rather than their real outline.</li>
+    </ul>
+  </details>
+
+  <details name="question">
+    <summary>How do you know a fire's CO₂?</summary>
+    <ul>
+      <li><strong>How it works:</strong> hectares burned × CO₂ per hectare measured in the field for that kind of forest. Northern forests release about three times more per hectare than tropical ones, because their soil burns too. For absorption we assume growth returns evenly over 20 years and is back to normal after that, so nothing more is missed in years 21 to 30. That lets you compare it with the 30 years on the Replant ideas map. Also, in the 13 billion total below we do not count land twice when it burns again.</li>
+      <li><strong>Released:</strong> about 35 billion tonnes of CO₂ from 2002 to 2025, or 1.5 billion a year. That is at the low end, because we leave out land that burns almost every year. Published estimates for forest fires run from about 1.5 to 1.9 billion a year.</li>
+      <li><strong>Not absorbed:</strong> burned forest also stops soaking up CO₂ for a while. That comes to at most 13 billion tonnes over the same years. It is an upper limit, because it assumes every tree stopped growing, and many survive.</li>
+      <li><strong>Please do not add the two and call it permanent.</strong> If a forest grows back, it takes much of this CO₂ in again over decades. If it is cleared, it does not.</li>
+    </ul>
+    <p>The car comparison uses 4.6 tonnes of CO₂ a year for a typical car, from the US Environmental Protection Agency.</p>
+  </details>
+
+  <details name="question">
+    <summary>Can I trust this?</summary>
+    <ul>
+      <li><strong>Weak spots:</strong> one average per kind of forest, so a single fire could easily be half or double. Fires on peat, such as Indonesia 2015, and fires on felled forest release far more than shown. Canada 2023 comes out at 1.4 billion tonnes, while a NASA-led study found over 2 billion. Trees that die later add more, which we leave out.</li>
+      <li>"Forest" is an estimate: natural forest regions, and outside the northern conifer forests only places that look green in a satellite picture. The yearly average comes to 25.6 million hectares, less than the 32.0 million in NASA-based forest totals, mostly because we leave out land that burns almost every year. Individual countries can differ more.</li>
+      <li>Burned does not always mean destroyed. Some forests survive or recover.</li>
+      <li><strong>How rough are the replant numbers?</strong> The real figure could easily be half. In the eastern Amazon, for example, regrowth has been measured at less than half the speed of the west, and we use one rate for both. We also leave out what is lost when animals, food or farming move elsewhere, land where forest would not return by itself, and drought, disease or clearing.</li>
+    </ul>
+    <p>All code, data and tests are public: <a href="https://github.com/ramialbatal/forest-and-fire">see the project on GitHub</a>. Found a mistake? Please tell us there.</p>
+  </details>
+
+  <details name="question">
+    <summary>How do you choose the replant ideas?</summary>
+    <p><strong>These are suggestions, not projects.</strong> The green lights do not show planting that is happening or planned, and we have not checked whether real projects already exist nearby. They show where the data says new forest might make sense, as a starting point for people who know the place.</p>
+    <ul>
+      <li>Each green light is a square of about 25 km where tropical forest is the natural landscape, at least 20% is grazing land, no more than 30% is cropland, and the 30-year chance of fire is 20% or less.</li>
+      <li>Outside the tropics nothing is shown. In snowy places dark trees can warm the planet, and we have not checked the zones in between.</li>
+      <li>This is a first filter, never a decision to plant. Grazing land is often somebody's home and income, and newly planted trees can burn more or less easily than the grass they replace.</li>
+    </ul>
+  </details>
+
+  <details name="question">
+    <summary>How do you know if a place will burn?</summary>
+    <ul>
+      <li><strong>How we tested the fire chance:</strong> we learned from 2002 to 2015, then compared with what really burned from 2016 to 2025. For grazing land graded Strong, Good and Fair we predicted average 30-year chances of 2%, 7% and 14%. The fires that followed matched rates of 2%, 7% and 12%. Single squares can still surprise: about 1 in 6 of the Fair ones ended up above the 20% limit.</li>
+      <li>"30% more fire" follows the UN Environment Programme, which expects up to 30% more extreme fires worldwide by 2050. Local change could be larger or smaller.</li>
+    </ul>
+  </details>
+
+  <details name="question">
+    <summary>How much CO₂ could new forest absorb?</summary>
+    <ul>
+      <li><strong>CO₂ absorbed:</strong> about 19 billion tonnes over 30 years if all 85 million hectares became forest. That is roughly 13 years of the world's forest fire CO₂. We used growth rates measured in real regrowing forests, by kind of forest and continent, and added 25% for roots.</li>
+      <li><strong>Minus fire:</strong> each year the expected share burns and starts again from zero. On this map that takes back only 2 to 3% overall, because places that burn often were already left out.</li>
+    </ul>
+  </details>
+
+  <details name="question">
+    <summary>What is the land in the background?</summary>
+    <p>Dark green is mostly forest. Paler land is mostly cleared, farmed, grassy, rocky or dry. It is a NASA satellite picture from August 2004, recoloured by us, with about 600 metres per pixel up close. Forest cleared since then still looks green here, and fires are drawn on top of it whatever their date. Villages with no recorded population are shown only where nothing larger is close by.</p>
+  </details>
+
+  <details name="question">
+    <summary>Where do the story's numbers come from?</summary>
+    <ul>
+      <li><strong>43 billion tonnes:</strong> everything people emit in 2026, from the Global Carbon Budget.</li>
+      <li><strong>14 billion tonnes:</strong> what all the world's forests absorb in a year, averaged over 2001 to 2025, before any losses. It is uncertain: a 2025 study of the same model gives 14.5, give or take 7.7. After fire, clearing and logging, about 5 are left.</li>
+      <li><strong>Four times fire:</strong> all forest losses release 9.3 billion tonnes a year and wildfire 1.8 of that, which leaves 7.5 for clearing, logging and other cutting. Turning forest into permanent farmland is 3.6 of it.</li>
+      <li><strong>1.5%:</strong> 19 billion tonnes over 30 years is about 0.6 a year, out of 43.</li>
+      <li><strong>Scorecard:</strong> clearing from Global Forest Watch, April 2026. Fire from this map. Absorption and regrowth from Pan et al. 2024, which covers 1990 to 2019.</li>
+    </ul>
+  </details>
+
+  <details name="question">
+    <summary>What are all the sources?</summary>
+    <ul>
+      <li><strong>Fires:</strong> GlobFire, European Commission JRC (GWIS), from NASA MODIS MCD64A1, as packaged by <a href="https://github.com/aleetreny/fireline-atlas">Fireline Atlas</a>. Comparison totals: <a href="https://github.com/datasets/burned-area-by-country">GWIS by country</a>.</li>
+      <li><strong>Forest regions:</strong> RESOLVE Ecoregions 2017 (CC BY 4.0) and NASA Blue Marble.</li>
+      <li><strong>Satellite picture:</strong> NASA Earth Observatory, Blue Marble Next Generation by Reto Stöckli, as tiled by <a href="https://github.com/LimpidMaja/hydrotempo-tiles">Hydrotempo</a>.</li>
+      <li><strong>Borders, towns and villages:</strong> Natural Earth and <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0). The place name is for one point inside each fire, so large fires can reach into other provinces.</li>
+      <li><strong>Grazing land and cropland:</strong> HYDE (Klein Goldewijk et al., CC BY 4.0) and Potapov et al. 2022, both as prepared by <a href="https://github.com/hausfath/erw-map">ERW Atlas</a>.</li>
+      <li><strong>CO₂ per hectare:</strong> Withey et al. 2018 and Silva et al. 2020 (tropical), van Leeuwen et al. 2014 (temperate, Mediterranean, other northern), reviewed field averages of 3.55 kg of carbon per square metre (North American northern forest), Delcourt et al. 2025 (eastern Siberia).</li>
+      <li><strong>Absorption and recovery:</strong> Harris et al. 2021 spread over FAO forest areas, and Amiro et al. 2010. Forest sink over time: Pan et al. 2024. Absorption and losses: WRI Global Forest Review, 2026, and Gibbs et al. 2025.</li>
+      <li><strong>Regrowth:</strong> Requena Suarez et al. 2019, Table 1 (CC BY 4.0). Eastern Amazon: Heinrich et al. 2021.</li>
+      <li><strong>Future fire:</strong> UNEP, Spreading like Wildfire, 2022.</li>
+      <li><strong>Emissions:</strong> Global Carbon Budget 2026. Cars: <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle">US EPA</a>.</li>
+      <li><strong>Checks:</strong> Chinese Academy of Sciences 2023, van Wees et al. 2022, Byrne et al. 2024.</li>
+    </ul>
+  </details>
+
+  <div class="buttons"><button class="main" data-close>Back to the map</button><button id="story-again" data-close>Watch the story again</button></div>
+</dialog>
+
+
+<!-- ==================== Short explanations, shown in #sheet ==================== -->
+
+<template id="tip-area">
+  <h2>Hectares burned</h2>
+  <dl>
+    <dt>What it means</dt><dd>All forest land that burned from 1 January up to the date you picked. In a region view, only that region counts. One hectare is a bit bigger than a football pitch, and 100 hectares make a square kilometre.</dd>
+    <dt>How we worked it out</dt><dd>We add up 1.4 million mapped forest fires, small ones included. Land that burns almost every year is left out, because it is probably grassland or open woodland. The same land can count again if it burns again.</dd>
+    <dt>Where it comes from</dt><dd>GlobFire, made by the European Commission from NASA satellite images.</dd>
+  </dl>
+</template>
+
+<template id="tip-co2">
+  <h2>CO₂ released</h2>
+  <dl>
+    <dt>What it means</dt><dd>The CO₂ that went into the air as the forests burned, from 1 January up to the date you picked.</dd>
+    <dt>How we worked it out</dt><dd>Hectares burned × the CO₂ usually released per hectare in that kind of forest. The yearly average is at the low end of published studies, and very bad years come out too low.</dd>
+    <dt>Where it comes from</dt><dd>Fires from GlobFire. CO₂ per hectare from field studies, listed under the question mark at the top.</dd>
+  </dl>
+</template>
+
+<template id="tip-land">
+  <h2>Land that could return</h2>
+  <dl>
+    <dt>What it means</dt><dd>Grazing land in the tropics where forest is the natural landscape and fire is rare. Some of it is home and income for people, so this is only a first filter.</dd>
+    <dt>How we worked it out</dt><dd>We checked every 25 km square: tropical forest region, at least 20% grazing land, little cropland, and at most a 20% chance of burning in 30 years. Then we added up the grazing land.</dd>
+    <dt>Where it comes from</dt><dd>Grazing land from HYDE, cropland from Potapov et al., forest regions from RESOLVE, fires from GlobFire.</dd>
+  </dl>
+</template>
+
+<template id="tip-absorb">
+  <h2>CO₂ a new forest could absorb</h2>
+  <dl>
+    <dt>What it means</dt><dd>What young forests would take out of the air in 30 years if all of this land became forest. That will not happen in full, so read it as a ceiling.</dd>
+    <dt>How we worked it out</dt><dd>Growth measured in real regrowing forests × hectares, minus what fire is likely to take back. The true figure could easily be half.</dd>
+    <dt>Where it comes from</dt><dd>Growth rates from Requena Suarez et al. 2019.</dd>
+  </dl>
+</template>
+
+<template id="tip-grade">
+  <h2>What makes an idea strong?</h2>
+  <dl>
+    <dt>What it means</dt><dd>The less likely a place is to burn, the stronger the idea. Strong means under 5% chance in 30 years, Good 5 to 10%, Fair 10 to 20%.</dd>
+    <dt>How we worked it out</dt><dd>We used 24 years of fire records for each square and its surroundings. We tested it by predicting 2016 to 2025 from earlier years, and the averages came out close.</dd>
+    <dt>Where it comes from</dt><dd>Fires from GlobFire.</dd>
+  </dl>
+</template>
+
+<template id="tip-fire-released">
+  <h2>This fire's CO₂</h2>
+  <dl>
+    <dt>What it means</dt><dd>The CO₂ that went into the air while this fire burned.</dd>
+    <dt>How we worked it out</dt><dd>Its size × the average CO₂ per hectare for this kind of forest. A single fire could easily be half or double.</dd>
+    <dt>Where it comes from</dt><dd>Field studies for each kind of forest.</dd>
+  </dl>
+</template>
+
+<template id="tip-fire-missed">
+  <h2>CO₂ not absorbed</h2>
+  <dl>
+    <dt>What it means</dt><dd>What this forest would have taken out of the air if it had not burned.</dd>
+    <dt>How we worked it out</dt><dd>We assume growth stops, then comes back evenly over 20 years. It is an upper limit, because many trees survive.</dd>
+    <dt>Where it comes from</dt><dd>Absorption from Harris et al. 2021, recovery from Amiro et al. 2010.</dd>
+  </dl>
+</template>
+
+<template id="tip-frequent">
+  <h2>Not counted as forest</h2>
+  <dl>
+    <dt>What it means</dt><dd>Fires here show on the map in blue, but they are left out of the bars, the big number and the CO₂.</dd>
+    <dt>How we worked it out</dt><dd>We split the world into squares of about 11 km and looked at each one together with its neighbours. If at least a fifth of the land burned in an average year, and fires came in most years, we leave it out. Picked on 2002 to 2013 alone, such places went on to burn about a third of their land every year.</dd>
+    <dt>Where it comes from</dt><dd>GlobFire, 2002 to 2025.</dd>
+  </dl>
+</template>
+
+<template id="tip-idea-absorbed">
+  <h2>CO₂ absorbed in 30 years</h2>
+  <dl>
+    <dt>What it means</dt><dd>What a new forest here could take out of the air if all the grazing land in this square became forest.</dd>
+    <dt>How we worked it out</dt><dd>Measured growth × hectares, minus what fire is likely to take back. It could easily be half.</dd>
+    <dt>Where it comes from</dt><dd>Growth rates from Requena Suarez et al. 2019.</dd>
+  </dl>
+</template>
+
+<template id="tip-idea-chance">
+  <h2>Chance of burning</h2>
+  <dl>
+    <dt>What it means</dt><dd>How likely any given spot here is to burn at least once in the next 30 years.</dd>
+    <dt>How we worked it out</dt><dd>From how much of this square burned each year since 2002. The three steps are on the card.</dd>
+    <dt>Where it comes from</dt><dd>Fires from GlobFire.</dd>
+  </dl>
+</template>
+
+
+<!-- ==================== What happened: one template per region in js/regions.js ==================== -->
+
+<template id="region-south-america">
+  <h2>South America 2024</h2>
+  <p>A long drought, the driest in decades in many areas, left forests and wetlands ready to burn. Bolivia had its worst fire year on record and declared a national disaster.</p>
+  <p>Many of these fires begin when people burn land to clear it, and then lose control of them.</p>
+  <small>Sources: <a href="https://par.nsf.gov/servlets/purl/10597102">Nature Reviews Earth and Environment, 2025</a>, <a href="https://news.mongabay.com/short-article/forest-fires-rage-across-south-america-devastating-the-amazon-and-beyond/">Mongabay</a>, <a href="https://www.unep.org/news-and-stories/story/wildfires-consume-south-america-experts-warn-new-normal">UN Environment Programme</a></small>
+</template>
+
+<template id="region-canada">
+  <h2>Canada 2023</h2>
+  <p>The snow melted early and drought followed, from west to east. More than 200 communities had to leave their homes, and twice as much land burned as in the old record year, 1989.</p>
+  <p>Canadian scientists count about 15 million hectares. Our map shows 12.7 million, and our CO₂ is probably too low as well.</p>
+  <small>Source: <a href="https://doi.org/10.1038/s41467-024-51154-7">Jain et al., Nature Communications, 2024</a></small>
+</template>
+
+<template id="region-australia">
+  <h2>Australia 2019-20</h2>
+  <p>Australians call it Black Summer. It came after the hottest and driest year the country had measured. The fires killed 33 people directly, and killed or drove away nearly 3 billion animals.</p>
+  <p>We count each fire in the year it started, so almost all of it shows under 2019. We count forest regions only. Far more land burned in total, including grassland.</p>
+  <small>Sources: <a href="https://www.climatecouncil.org.au/wp-content/uploads/2020/03/Crisis-Summer-Report-200311.pdf">Climate Council</a>, <a href="https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/Quick_Guides/2019-20/AustralianBushfires">Australian Parliament</a>, <a href="https://globalnews.ca/news/7574658/whatever-happened-to-the-australian-bushfires">WWF, via Global News</a></small>
+</template>
+
+<template id="region-siberia">
+  <h2>Siberia 2021</h2>
+  <p>Record heat and drought hit Sakha, one of the coldest places on Earth. NASA said the smoke travelled more than 3,000 km to the North Pole, which seems to be the first time that was ever recorded.</p>
+  <p>In our data, 2003 was even bigger. Here Siberia means all of Russia east of the Ural mountains.</p>
+  <small>Sources: <a href="https://science.nasa.gov/earth/earth-observatory/fires-scorch-the-sakha-republic-148537">NASA Earth Observatory</a>, <a href="https://www.themoscowtimes.com/2021/08/09/siberian-wildfire-smoke-reaches-north-pole-in-historic-first-a74726/pdf">Moscow Times</a></small>
+</template>
+
+<template id="region-indonesia">
+  <h2>Indonesia 2015</h2>
+  <p>El Niño made the dry season even drier. Fires crept underground into drained peat swamps, where they burn for longer. The World Bank put the damage at 16 billion dollars.</p>
+  <p><strong>Our CO₂ is far too low here.</strong> Peat holds huge amounts of carbon, and we only count the trees.</p>
+  <small>Sources: <a href="https://www.nasa.gov/?p=130067">NASA</a>, <a href="https://openknowledge.worldbank.org/entities/publication/391e19f4-18f7-56c2-8c28-bb89cc9e7d6f">World Bank</a></small>
+</template>
+
+<template id="region-amazon">
+  <h2>Amazon 2010</h2>
+  <p>The Amazon had its second severe drought in five years, though each was the kind expected about once a century. Scientists linked it to an unusually warm Atlantic Ocean.</p>
+  <p>In our data, only 2024 burned more. Here the Amazon means its rainforest regions, across all countries.</p>
+  <small>Sources: <a href="https://www.aoml.noaa.gov/ftp/pub/phod/foltz/ma/amazon/science_lewis_11.pdf">Lewis et al., Science, 2011</a>, <a href="https://www.scientificamerican.com/article/amazon-drought-spurs-greenhouse-gas/">Scientific American</a></small>
+</template>
+
+</body>
+</html>
