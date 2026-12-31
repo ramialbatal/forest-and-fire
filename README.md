@@ -1,8 +1,10 @@
-# Forest and Fire
+<p align="center">
+  <a href="https://ramialbatal.github.io/forest-and-fire/"><img src="img/preview.webp" width="100%" alt="The Earth turns once while forest fires glow and fade, from 2002 to 2025"></a>
+</p>
 
-![A dark globe with the world's forest fires glowing on it](img/og-image.jpg)
+<h1 align="center">Forest and Fire</h1>
 
-**Live site: https://ramialbatal.github.io/forest-and-fire/**
+<p align="center"><b><a href="https://ramialbatal.github.io/forest-and-fire/">Open the live globe</a></b></p>
 
 24 years of forest fires on one globe, and the places where forest could return. It opens with a one-minute story that
 asks a simple question: are we on the right track?
