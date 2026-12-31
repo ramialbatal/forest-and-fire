@@ -3,19 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Forest and Fire</title>
+<title>Forest and Fire: 24 years of forest fires on a 3D globe</title>
 <!-- Only our own files may load or run, and scripts cannot inject HTML. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="A 3D globe of the world's forest fires from 2002 to 2025, and of places where forest could return. Free and open source.">
+<meta name="description" content="See 90,626 forest fires from 2002 to 2025 on a 3D globe, and 3,120 places where forest could return. Every number gives its source. Free and open source.">
+<meta name="keywords" content="forest fires, wildfires, wildfire map, deforestation, reforestation, carbon dioxide, climate change, Canada wildfires 2023, Amazon fires, 3D globe, open data">
+<meta name="author" content="Rami Albatal">
 <meta name="theme-color" content="#070b18">
 <link rel="canonical" href="https://ramialbatal.github.io/forest-and-fire/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Forest and Fire">
+<meta property="og:site_name" content="AI for things that matter">
+<meta property="og:title" content="Forest and Fire: 24 years of forest fires on a 3D globe">
 <meta property="og:description" content="24 years of forest fires on one globe. Are we on the right track?">
 <meta property="og:url" content="https://ramialbatal.github.io/forest-and-fire/">
 <meta property="og:image" content="https://ramialbatal.github.io/forest-and-fire/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earth at night with forest fires glowing in orange">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forest and Fire: 24 years of forest fires on a 3D globe">
+<meta name="twitter:description" content="24 years of forest fires on one globe. Are we on the right track?">
+<meta name="twitter:image" content="https://ramialbatal.github.io/forest-and-fire/img/og-image.jpg">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Summary for AI tools">
+<!-- Structured data for search engines and AI tools: what the page is, who made it, and the data behind it with licences. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Forest and Fire",
+  "alternateName": "Forest and Fire: 24 years of forest fires on a 3D globe",
+  "url": "https://ramialbatal.github.io/forest-and-fire/",
+  "description": "A 3D globe of 90,626 forest fires of 1,000 hectares or more from 2002 to 2025, with famous seasons such as Canada 2023, and 3,120 squares of tropical grazing land where forest could return with a low chance of burning. Every number gives its meaning, method, source and how sure it is.",
+  "image": "https://ramialbatal.github.io/forest-and-fire/img/og-image.jpg",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and WebGL",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://opensource.org/licenses/MIT",
+  "keywords": "forest fires, wildfires, reforestation, deforestation, carbon dioxide, climate change, open data",
+  "about": [{ "@type": "Thing", "name": "Wildfire" }, { "@type": "Thing", "name": "Reforestation" }, { "@type": "Thing", "name": "Carbon dioxide" }],
+  "author": { "@type": "Person", "name": "Rami Albatal", "url": "https://ramialbatal.github.io/", "sameAs": ["https://github.com/ramialbatal", "https://www.linkedin.com/in/ramialbatal", "https://scholar.google.com/citations?user=tuG6AlQAAAAJ"] },
+  "isPartOf": { "@type": "WebSite", "name": "AI for things that matter", "url": "https://ramialbatal.github.io/" },
+  "sameAs": "https://github.com/ramialbatal/forest-and-fire",
+  "isBasedOn": [
+    { "@type": "Dataset", "name": "GlobFire: global wildfire events from MODIS", "url": "https://doi.org/10.1038/s41597-019-0312-2", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": { "@type": "Organization", "name": "European Commission Joint Research Centre" }, "description": "Individual fire events with their dates, places and burned area, from NASA MODIS satellites.", "isAccessibleForFree": true },
+    { "@type": "Dataset", "name": "RESOLVE Ecoregions 2017", "url": "https://ecoregions.appspot.com/", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": { "@type": "Organization", "name": "RESOLVE" }, "description": "The world's 846 ecoregions, used to tell forest from other land.", "isAccessibleForFree": true },
+    { "@type": "Dataset", "name": "HYDE 3.2 grazing land", "url": "https://github.com/hausfath/erw-map", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": { "@type": "Person", "name": "Kees Klein Goldewijk" }, "description": "Where land is used as pasture, used to find grazing land where forest could return.", "isAccessibleForFree": true }
+  ]
+}
+</script>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="preload" href="vendor/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
