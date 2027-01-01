@@ -19,7 +19,8 @@ RESOLUTION = 20  # squares per degree of the forest map, about 5.6 km
 
 # Kinds of forest on the website. 0 is reserved for land that burns almost every year (see frequent.py).
 TROPICAL_KIND, TEMPERATE_KIND, MEDITERRANEAN_KIND, NORTHERN_KIND, NORTH_AMERICA_KIND, EAST_SIBERIA_KIND = range(1, 7)
-# Tonnes of CO₂ released per hectare burned, by kind. The same numbers live in js/model/carbon.js.
+# Tonnes of CO₂ released per hectare burned, by kind. Sources and conversions: docs/method.md, section 3.
+# The same numbers live in js/model/carbon.js.
 RELEASED = np.array([0, 34, 95, 46, 52, 113, 102])
 
 

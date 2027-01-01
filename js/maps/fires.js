@@ -86,7 +86,7 @@ function fireCard(fire, day) {
     remark: fire.hectares >= MERGED ? "Mapped as one fire, but probably many that merged." : undefined,
     numbers: [
       { value: `~${formatTonnes(released)}`, label: "CO₂ released", sheet: "tip-fire-released" },
-      { value: `Up to ${formatTonnes(missed)}`, label: "not absorbed while it recovers", sheet: "tip-fire-missed" },
+      { value: `~${formatTonnes(missed)}`, label: "not absorbed while it recovers", sheet: "tip-fire-missed" },
     ],
     sections: [
       {
@@ -97,14 +97,14 @@ function fireCard(fire, day) {
         title: "CO₂ not absorbed",
         text: [
           `1. Healthy forest like this absorbs about ${kind.absorbed} tonnes of CO₂ per hectare a year.`,
-          `2. We assume that stops after the fire and comes back evenly over 20 years. That adds up to ${YEARS_LOST} full years lost, and nothing more is lost after that.`,
-          `3. ${kind.absorbed} × ${YEARS_LOST} years × ${hectares} hectares is about ${formatTonnes(missed)}. It is an upper limit, because many trees survive.`,
+          `2. We assume that stops after the fire and comes back evenly over 20 years. That adds up to ${YEARS_LOST} full years lost. Some forests need much longer.`,
+          `3. ${kind.absorbed} × ${YEARS_LOST} years × ${hectares} hectares is about ${formatTonnes(missed)}. It could be lower, because many trees survive, or higher, because dying trees keep releasing CO₂ for years.`,
           "Why is a new forest's number so much bigger? A young forest builds its trunks from nothing and grows fast. This is a pause in a forest that already stands. If it is cleared after the fire, the loss is far larger than shown.",
         ].join("\n"),
       },
       {
         title: "How sure are we?",
-        text: "The place, size and dates come from satellites and are fairly reliable. The CO₂ is a rough estimate and could easily be half or double.",
+        text: "The place and dates come from satellites and are fairly reliable for big fires. The size is rougher. The CO₂ is a rough estimate and could easily be half or double.",
       },
     ],
   };

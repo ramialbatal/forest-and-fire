@@ -81,6 +81,11 @@ for (const [name, width, height] of /** @type {const} */ ([["phone", 390, 760], 
   await page.click("#story-next");
   await page.click("#story-next");
   assert.equal(await text("#story-next"), "See the fires");
+  await page.click('#story-text [data-open="sources"]');
+  assert.ok((await page.locator("#sources a").count()) > 30, "the sources have their links");
+  await shoot("sources");
+  await page.keyboard.press("Escape");
+  assert.ok(await page.isVisible("#story"), "closing the sources returns to the story");
   await page.click("#story-next");
   await wait(async () => (await text("#status")) === "");
   await shoot("fires");

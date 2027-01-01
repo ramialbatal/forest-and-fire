@@ -48,7 +48,8 @@ test("the numbers written on the page match the data", () => {
 
 test("what the story says about the worst years is true", () => {
   const ranked = world.co2PerYear.map((co2, i) => ({ co2, year: 2002 + i })).sort((a, b) => b.co2 - a.co2);
-  assert.deepEqual(ranked.slice(0, 2).map(({ year }) => year), [2023, 2024]);
+  assert.deepEqual(ranked.slice(0, 3).map(({ year }) => year), [2023, 2024, 2003]);
+  assert.ok(ranked[1].co2 / ranked[2].co2 < 1.05, "2024 and 2003 are almost level");
 });
 
 test("each region has its numbers, its story and at least one fire in its famous year", () => {
