@@ -69,6 +69,9 @@ button.light { border: 0; background: var(--ink); color: var(--on-light); font-w
 button.round { flex: none; width: 44px; padding: 0; font-size: 21px; line-height: 1; }
 button.wide { width: 100%; min-height: 48px; margin-top: 12px; font-size: 16px; font-weight: 500; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.bottom { flex-wrap: nowrap; margin-top: 12px; }
+.bottom button { flex: 1 1 auto; min-height: 48px; font-size: 16px; font-weight: 500; }
+.watch-story svg { width: 14px; margin-right: 8px; vertical-align: -2px; fill: var(--accent); }
 
 /* The small round i. Its touch area is larger than it looks. */
 button.info {
@@ -301,7 +304,7 @@ summary::before { content: "+"; flex: none; width: 18px; color: var(--soft); fon
 }
 @media (max-width: 759px) {
   /* One thing at a time: an open card hides the numbers below it. */
-  .card-open :is(#region, .headline, .detail, #grades, #fire-reset, .wide) { display: none; }
+  .card-open :is(#region, .headline, .detail, #grades, #fire-reset, .bottom) { display: none; }
 }
 @media (max-width: 400px) {
   .detail { font-size: 15px; }
@@ -310,6 +313,7 @@ summary::before { content: "+"; flex: none; width: 18px; color: var(--soft); fon
   .detail { font-size: 13px; }
   .switch button { padding: 0 9px; font-size: 14px; }
   #region button { padding: 0 9px; font-size: 13px; }
+  .bottom button { padding: 0 10px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }

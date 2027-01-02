@@ -113,7 +113,7 @@ for (const [name, width, height] of /** @type {const} */ ([["phone", 390, 760], 
   await page.click("#card-close");
 
   // A famous season
-  await page.click(".for-fires .wide");
+  await page.click(".for-fires .bottom [data-open]");
   await page.click("#seasons button:nth-child(2)");
   assert.equal(await text("#title"), "Fires in Canada");
   await page.click("#region-story");
@@ -129,7 +129,7 @@ for (const [name, width, height] of /** @type {const} */ ([["phone", 390, 760], 
   // The other map
   await page.click('button[data-map="replant"]');
   await wait(async () => (await text("#replant-area")) === "85 million hectares");
-  await page.click(".for-replant .wide");
+  await page.click(".for-replant [data-open]");
   await page.click("#fire-more");
   await page.click("#more-replant [data-close]");
   assert.notEqual(await text("#replant-area"), "85 million hectares");
@@ -144,7 +144,9 @@ for (const [name, width, height] of /** @type {const} */ ([["phone", 390, 760], 
   await page.click("header .round");
   await page.click("#questions summary >> nth=3");
   await shoot("questions");
-  await page.click("#story-again");
+  await page.click("#questions [data-close]");
+  await page.click("#card-close"); // on a phone, an open card hides the buttons
+  await page.click(".watch-story:visible");
   assert.ok(await page.isVisible("#story"));
   await page.keyboard.press("Escape");
 

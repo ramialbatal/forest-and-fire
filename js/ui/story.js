@@ -91,7 +91,7 @@ export class Story {
     this.#back.addEventListener("click", () => this.#backward());
     this.#other.addEventListener("click", () => this.end("replant"));
     byId("story-skip").addEventListener("click", () => this.end("fires"));
-    byId("story-again").addEventListener("click", () => this.start());
+    for (const button of document.querySelectorAll(".watch-story")) button.addEventListener("click", () => this.start());
     this.#listenToSwipes();
     addEventListener("keydown", (event) => {
       if (!this.active || event.target instanceof HTMLInputElement || document.querySelector("dialog[open]")) return;
