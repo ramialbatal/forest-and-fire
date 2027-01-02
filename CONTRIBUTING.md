@@ -16,7 +16,8 @@ If you changed `pipeline/`: `pip install ruff`, then `ruff check` and `ruff form
 ## House rules
 
 - **Plain words.** Write for someone who is curious, not an expert. No em or en dashes.
-- **Show the doubt.** Every new number needs its meaning, its method, its source and how sure we are.
+- **Show the doubt.** Every new number needs its meaning, its method, its source and how sure we are. Link the original
+  study in the "sources" window of `index.html`.
 - **Suggestions are not projects.** Replant ideas must never look like planting that is really happening.
 - **Text lives in `index.html`**, calculations in `js/model/` with a unit test, colours of lights in `js/maps/`.
 - **No runtime dependencies, no build step, no outside servers.** Never use `innerHTML`; the security policy blocks it.

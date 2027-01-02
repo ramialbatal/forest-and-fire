@@ -28,14 +28,14 @@ Every number on the page explains what it means, how it was worked out, where it
 |---|---|
 | Fires, 2002 to 2025 | [GlobFire](https://doi.org/10.1038/s41597-019-0312-2), European Commission JRC, from NASA MODIS satellites, packaged by [Fireline Atlas](https://github.com/aleetreny/fireline-atlas) |
 | Forest regions | [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com/), and NASA Blue Marble to see where the land is green |
-| Grazing land and cropland | HYDE (Klein Goldewijk et al.) and [Potapov et al. 2022](https://glad.umd.edu/dataset/croplands), prepared by [ERW Atlas](https://github.com/hausfath/erw-map) |
+| Grazing land and cropland | [HYDE 3.5](https://doi.org/10.24416/UU01-F45D44) (Klein Goldewijk) and [Potapov et al. 2022](https://glad.umd.edu/dataset/croplands), prepared by [ERW Atlas](https://github.com/hausfath/erw-map) |
 | CO₂ released and absorbed | Published field and satellite studies, [listed by forest type](docs/method.md) |
 | How fast forest returns | Requena Suarez et al. 2019 |
 | Satellite picture | [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/), August 2004, tiled by [Hydrotempo](https://github.com/LimpidMaja/hydrotempo-tiles) |
 | Borders, towns and villages | [Natural Earth](https://www.naturalearthdata.com) and [GeoNames](https://www.geonames.org) |
 
-Licences and every column are in [data/README.md](data/README.md). The sources behind the story's numbers are on the page,
-under the question mark.
+Licences and every column are in [data/README.md](data/README.md). Links for every number on the page
+are in "Where do these numbers come from?": https://ramialbatal.github.io/forest-and-fire/#sources
 
 ## Run it
 
@@ -86,7 +86,7 @@ npm run smoke        # uses the page like a visitor would, on a phone and a desk
 ## Method and limits
 
 [docs/method.md](docs/method.md) explains every step, the checks we ran, and what the numbers cannot tell you. In short:
-places, sizes and dates of fires are fairly reliable. CO₂ is a rough estimate, and a single fire could easily be half or
+places and dates of big fires are fairly reliable, sizes are rougher, and small fires are often missing. CO₂ is a rough estimate, and a single fire could easily be half or
 double. Replant ideas are a first filter, never a decision to plant.
 
 ## Contributing

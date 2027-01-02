@@ -94,7 +94,7 @@ export class Story {
     byId("story-again").addEventListener("click", () => this.start());
     this.#listenToSwipes();
     addEventListener("keydown", (event) => {
-      if (!this.active || event.target instanceof HTMLInputElement) return;
+      if (!this.active || event.target instanceof HTMLInputElement || document.querySelector("dialog[open]")) return;
       if (event.key === "ArrowRight") this.#forward();
       else if (event.key === "ArrowLeft") this.#backward();
       else if (event.key === "Escape") this.end("fires");

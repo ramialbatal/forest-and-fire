@@ -17,7 +17,8 @@ Made by Rami Albatal (https://ramialbatal.github.io/), part of "AI for things th
 
 ## How sure the numbers are
 
-- Places, sizes and dates of fires are fairly reliable (satellite records).
+- Places and dates of big fires are fairly reliable (satellite records). Sizes are rougher, and small fires are often missing.
+- Where every number comes from, with links: https://ramialbatal.github.io/forest-and-fire/#sources
 - CO2 is a rough estimate from one average per kind of forest: a single fire could easily be half or double.
 - Method, checks and limits: https://github.com/ramialbatal/forest-and-fire/blob/main/docs/method.md
 
@@ -26,7 +27,7 @@ Made by Rami Albatal (https://ramialbatal.github.io/), part of "AI for things th
 - Fires: GlobFire, European Commission Joint Research Centre, from NASA MODIS satellites (CC BY 4.0).
   https://doi.org/10.1038/s41597-019-0312-2
 - Forest regions: RESOLVE Ecoregions 2017 (CC BY 4.0).
-- Grazing land: HYDE, Klein Goldewijk et al. (CC BY 4.0). Cropland: Potapov et al. 2022.
+- Grazing land: HYDE 3.5, Klein Goldewijk et al. (CC BY 4.0). Cropland: Potapov et al. 2022.
 - CO2 released and absorbed: published field and satellite studies, listed by forest type in the method.
 - How fast forest returns: Requena Suarez et al. 2019.
 - Satellite picture: NASA Blue Marble (public domain). Borders and towns: Natural Earth and GeoNames.

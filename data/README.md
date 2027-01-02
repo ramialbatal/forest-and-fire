@@ -33,7 +33,7 @@ credit the sources in its row.
 |---|---|---|
 | [GlobFire](https://doi.org/10.1038/s41597-019-0312-2), Artés et al. 2019, European Commission JRC (GWIS), from NASA MODIS. Packaged by [Fireline Atlas](https://github.com/aleetreny/fireline-atlas) | `fires.csv`, `series.json`, `replant.csv` | CC BY 4.0 |
 | [RESOLVE Ecoregions 2017](https://ecoregions.appspot.com/), Dinerstein et al. 2017, as [GeoJSON](https://github.com/gentopia/ecoregions-geojson) | `fires.csv`, `series.json`, `replant.csv` | CC BY 4.0 |
-| HYDE grazing land, Klein Goldewijk et al. 2017, prepared by [ERW Atlas](https://github.com/hausfath/erw-map) | `replant.csv` | CC BY 4.0 |
+| [HYDE 3.5](https://doi.org/10.24416/UU01-F45D44) grazing land, Klein Goldewijk 2023, prepared by [ERW Atlas](https://github.com/hausfath/erw-map) | `replant.csv` | CC BY 4.0 |
 | [Global cropland](https://glad.umd.edu/dataset/croplands), Potapov et al. 2022, prepared by [ERW Atlas](https://github.com/hausfath/erw-map) | `replant.csv` | Free to use with citation |
 | [GeoNames](https://www.geonames.org), December 2026 | `towns/`, `places.json`, `replant.csv` | CC BY 4.0 |
 | [Natural Earth](https://www.naturalearthdata.com) | `basemap.json`, `places.json`, `replant.csv` | Public domain |

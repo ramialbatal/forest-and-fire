@@ -4,7 +4,7 @@ import { CO2_PER_WOOD, GROWTH, HORIZON, MAX_CHANCE, carsFor, chanceOfFire, regro
 import { describeArea, describePlace, formatChance, formatCount, formatTonnes, withCommas } from "../model/words.js";
 import { Lights, makeLightData, uniforms } from "../scene/lights.js";
 
-export const MORE_FIRE = 1.3; // UN Environment Programme: up to 30% more extreme fires by 2050
+export const MORE_FIRE = 1.3; // our what-if, inspired by the UN Environment Programme: up to 30% more extreme fires by 2050
 
 /** From strongest to weakest: the highest chance of fire in 30 years, and how we speak about it. */
 const GRADES = [
@@ -68,10 +68,10 @@ function ideaCard(idea, factor) {
     ],
     reasons: [
       { text: "Tropical forest is the natural landscape", mark: "yes" },
-      { text: `${idea.pasture}% is open grazing land today`, mark: "yes" },
+      { text: `${idea.pasture}% is estimated to be grazing land`, mark: "yes" },
       { text: past, mark: "yes" },
       { text: `Next 30 years: ${today} chance that a given spot burns, or ${worse} with 30% more fire`, mark: now.chance >= 0.1 ? "careful" : "yes" },
-      { text: "No snow, so trees here should cool the planet", mark: "yes" },
+      { text: "No snow: in the humid tropics, new trees almost always cool the planet", mark: "yes" },
       { text: `Not checked: who owns or lives here, water, soil, laws${idea.crops >= 10 ? `. Crops cover ${idea.crops}%` : ""}`, mark: "unknown" },
     ],
     sections: [

@@ -3,9 +3,10 @@
 /**
  * What one hectare of each kind of forest does, in tonnes of CO₂.
  * released: lost when it burns. Tropical: Withey et al. 2018 and Silva et al. 2020. Temperate, Mediterranean and other
- *   northern: van Leeuwen et al. 2014. North America: field average of 3.55 kg of carbon per square metre.
+ *   northern: van Leeuwen et al. 2014. North America: 3.55 kg of carbon per square metre, Veraverbeke et al. 2021.
  *   Eastern Siberia: Delcourt et al. 2025.
  * absorbed: taken up per year when healthy. Harris et al. 2021, spread over FAO forest areas.
+ * docs/method.md, section 3, shows how each was converted to CO₂.
  * The position in this list is the "kind" column of data/fires.csv; pipeline/forest.py uses the same released values.
  */
 export const FOREST_KINDS = [
@@ -19,10 +20,11 @@ export const FOREST_KINDS = [
 ];
 export const NOT_COUNTED = 0;
 
-/** After a fire, uptake returns evenly over 20 years, which adds up to 10 full years lost (Amiro et al. 2010). */
+/** Our assumption: after a fire, uptake returns evenly over 20 years, which adds up to 10 full years lost. Amiro et al. 2010
+ * found most burned North American forests absorbing again after 10 to 20 years. */
 export const YEARS_LOST = 10;
 
-/** Tonnes of CO₂ a typical car emits in a year (US EPA). */
+/** Tonnes of CO₂ a typical US petrol car emits in a year (US EPA). */
 const CAR_PER_YEAR = 4.6;
 /** @param {number} tonnes CO₂ per year */
 export const carsFor = (tonnes) => tonnes / CAR_PER_YEAR;
